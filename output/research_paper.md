@@ -1,8 +1,7 @@
 # A Modular Extractive Summarization System for Research Papers Using TF-IDF and TextRank
 
-**[INSERT AUTHOR NAME]**  
-[INSERT DEPARTMENT / INSTITUTION]  
-[INSERT CITY, COUNTRY] · [INSERT EMAIL OR ORCID]
+**Nagaraj Doddamani**  
+Corresponding author: doddamaninagaraj5@gmail.com
 
 ## Abstract
 
@@ -12,7 +11,7 @@ Academic papers require readers to identify key content efficiently. This paper 
 
 ## I. Introduction
 
-Research papers concentrate motivation, methods, results, and limitations in documents whose length can make initial review time-consuming. A summarization tool can support rapid inspection by identifying sentences that appear representative of the source. Extractive summarization is suitable for an instructional implementation because it returns original source sentences and exposes the scoring pipeline, while avoiding a learned generative model. A comparison between term-weight salience and graph-based sentence ranking also provides a direct way to study two classical approaches using a shared input and output interface [1], [2].
+Research papers concentrate motivation, methods, results, and limitations in documents whose length can make initial review time-consuming. A summarization tool can support rapid inspection by identifying sentences that appear representative of the source. Extractive summarization returns source sentences and exposes its scoring pipeline, building on established sentence-selection approaches [1]. This project compares term-weight salience with graph-based sentence ranking in a shared input and output interface [2], [3].
 
 The developed application brings PDF extraction, sentence preprocessing, two ranking algorithms, reference-based evaluation, and result downloads into one local workflow. It accepts selectable-text PDFs, exposes TF-IDF and TextRank methods, and calculates ROUGE when a user supplies a reference summary. Its functional tests exercise both algorithm paths and document/error handling, allowing the implementation to be checked independently from summary-quality experiments.
 
@@ -27,15 +26,15 @@ The contributions of the implementation are:
 
 ### A. Extractive summarization
 
-Extractive systems select sentences or other source units according to an importance criterion and retain their original wording. This design makes the relationship between a summary and its source directly inspectable, although selected sentences may lack transitions or context when removed from their original surroundings. The present project uses sentence-level selection and restores the selected items to source order. Background literature on extractive summarization and sentence salience should be added before submission [1].
+Extractive systems select sentences or other source units according to an importance criterion and retain their original wording. Luhn's early automatic abstracting work established a statistical sentence-selection approach for producing concise representations of technical documents [1]. The present project uses sentence-level selection and restores selected sentences to source order, keeping the summary traceable to its source.
 
 ### B. TF-IDF and graph ranking
 
-Term-frequency/inverse-document-frequency weighting provides a sparse vector representation for sentence scoring. Graph-based ranking treats sentences as nodes and their similarity as weighted edges, allowing sentence importance to depend on relationships across the document. The system implements these complementary approaches using scikit-learn vectorization, cosine similarity, and NetworkX PageRank; both operate directly on the uploaded document without a model-training stage. Foundational sources for TF-IDF-based sentence scoring and TextRank should be supplied by the authors [2], [3].
+Term-frequency/inverse-document-frequency weighting provides a sparse vector representation for sentence scoring [2]. TextRank frames text units as graph nodes and uses graph-based ranking to identify salient units [3]. The system implements these complementary approaches using scikit-learn vectorization, cosine similarity, and NetworkX PageRank; both operate directly on the uploaded document. The software implementation of the TF-IDF vectorization follows the scikit-learn toolkit [5].
 
 ### C. Reference-based evaluation
 
-ROUGE compares an automatically produced summary with a supplied reference through lexical overlap measures. The application calculates ROUGE-1, ROUGE-2, and ROUGE-L with stemming, and returns precision, recall, and F1. Its optional reference field makes each evaluation traceable to the text supplied by the user. Literature discussing the interpretation and limitations of ROUGE for summarization should be cited in the final manuscript [4].
+ROUGE compares an automatically produced summary with a supplied reference through lexical overlap measures. The application calculates ROUGE-1, ROUGE-2, and ROUGE-L with stemming, and returns precision, recall, and F1, following the reference-based evaluation framework introduced by Lin [4]. Its optional reference field makes each evaluation traceable to the text supplied by the user.
 
 ## III. Proposed Methodology and System Architecture
 
@@ -89,7 +88,7 @@ When a nonempty reference is supplied, `rouge-score` compares the reference and 
 
 ### A. Software implementation
 
-The interface is implemented with Streamlit. The tested software environment used Python 3.12.2 on Windows with Streamlit 1.67.0, PyMuPDF 1.28.2, NLTK 3.10.4, scikit-learn 1.9.1, NetworkX 3.7, NumPy 2.4.6, pandas 3.1.1, `rouge-score` 0.1.2, Matplotlib 3.11.2, and pytest 8.4.2. The project specifies compatible dependency ranges in `requirements.txt` and recommends Python 3.10–3.12 with an isolated virtual environment [5].
+The interface is implemented with Streamlit. The tested software environment used Python 3.12.2 on Windows with Streamlit 1.67.0, PyMuPDF 1.28.2, NLTK 3.10.4, scikit-learn 1.9.1, NetworkX 3.7, NumPy 2.4.6, pandas 3.1.1, `rouge-score` 0.1.2, Matplotlib 3.11.2, and pytest 8.4.2. Scikit-learn supplies the TF-IDF vectorization used in both ranking implementations [5]. The project specifies compatible dependency ranges in `requirements.txt` and recommends Python 3.10–3.12 with an isolated virtual environment.
 
 ### B. Data and evaluation protocol
 
@@ -135,12 +134,12 @@ Future work can apply the documented 10–20-paper protocol using independently 
 
 ## References
 
-[1] [Citation Needed - foundational literature on extractive text summarization and sentence salience].
+[1] H. P. Luhn, “The automatic creation of literature abstracts,” IBM J. Res. Develop., vol. 2, no. 2, pp. 159–165, Apr. 1958.
 
-[2] [Citation Needed - primary literature on TF-IDF and its use for sentence ranking in summarization].
+[2] G. Salton and C. Buckley, “Term-weighting approaches in automatic text retrieval,” Inf. Process. Manage., vol. 24, no. 5, pp. 513–523, 1988.
 
-[3] [Citation Needed - primary literature introducing TextRank or graph-based ranking for text summarization].
+[3] R. Mihalcea and P. Tarau, “TextRank: Bringing order into text,” in Proc. 2004 Conf. Empirical Methods in Natural Language Processing, Barcelona, Spain, 2004, pp. 404–411.
 
-[4] [Citation Needed - primary literature defining ROUGE and discussing reference-based summarization evaluation].
+[4] C.-Y. Lin, “ROUGE: A package for automatic evaluation of summaries,” in Text Summarization Branches Out, Barcelona, Spain, 2004, pp. 74–81.
 
-[5] [Citation Needed - official documentation or scholarly source for the PDF extraction, tokenization, vectorization, graph-ranking, and interface software used].
+[5] F. Pedregosa et al., “Scikit-learn: Machine learning in Python,” J. Mach. Learn. Res., vol. 12, pp. 2825–2830, 2011.

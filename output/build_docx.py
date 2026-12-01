@@ -248,7 +248,7 @@ def parse_markdown(markdown: str, image_rel_id: str) -> list[ET.Element]:
             title_seen = True
             i += 1
             continue
-        if line.startswith("**[INSERT AUTHOR NAME]**") and not author_seen:
+        if line.startswith("**Nagaraj Doddamani**") and not author_seen:
             author_lines = [clean_inline(line.strip(" *"))]
             i += 1
             while i < len(lines) and lines[i].strip() and not lines[i].startswith("## "):
