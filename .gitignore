@@ -3,7 +3,16 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
-.streamlit/secrets.toml
+
+# Local agent and assistant configuration
+.agents/
+.claude/
+
+# Streamlit local settings and secrets
+.streamlit/
+
+# Generated papers, figures, and other deliverables
+/output/
 outputs/*
 !outputs/.gitkeep
 dataset/*
